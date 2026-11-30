@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NAVE · From Scent to Signal to Space</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Sabit sürümlü CDN. Göreli yollar GitHub Pages alt dizinlerinde de çalışır. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <header id="ui">
+    <h1><span>NAVE</span><small>a pavilion shaped by one recorded session</small></h1>
+    <div class="buttons">
+      <button id="btn-vr" class="primary" disabled>Enter VR</button>
+      <button id="btn-cam-start">Start Camera</button>
+      <button id="btn-cam-stop" disabled>Stop Camera</button>
+      <button id="btn-reset">Reset Position</button>
+      <button id="btn-tour" class="data-only">Guided Tour</button>
+      <label class="file data-only">Load CSV<input id="csv-input" type="file" accept=".csv,text/csv" multiple hidden></label>
+    </div>
+    <div class="dataset data-only">
+      <select id="ds-select" aria-label="Dataset"></select>
+      <span id="ds-info">veri yükleniyor…</span>
+    </div>
+    <p id="message" role="status"></p>
+    <p class="hint">
+      Pinch: <b>baş+işaret</b> = ileri · <b>baş+serçe</b> = sağa dön · <b>baş+yüzük</b> = sola dön.
+      Klavye testi: W / E / Q. Fare ile sürükleyerek etrafa bakabilirsiniz. <a href="analysis.html">Data analysis →</a>
+    </p>
+  </header>
+
+  <aside id="debug" aria-label="Debug paneli">
+    <h2>Debug</h2>
+    <table>
+      <tr><th>XR session</th><td id="d-xr">–</td></tr>
+      <tr><th>Hand tracking</th><td id="d-hand">–</td></tr>
+      <tr><th>Aktif el</th><td id="d-active-hand">–</td></tr>
+      <tr><th>Aktif pinch</th><td id="d-pinch">–</td></tr>
+      <tr><th>İleri hız</th><td id="d-walk">0</td></tr>
+      <tr><th>Dönüş hızı</th><td id="d-turn">0</td></tr>
+      <tr><th>Ölçek</th><td id="d-scale">–</td></tr>
+      <tr><th>Göz yüksekliği</th><td id="d-eye">–</td></tr>
+      <tr><th>Pinch oranları</th><td id="d-ratios">–</td></tr>
+      <tr><th>FPS</th><td id="d-fps">–</td></tr>
+    </table>
+  </aside>
+
+
+  <aside id="data-panel" class="data-only" aria-label="Veri paneli">
+    <h2>Session · where you stand = when</h2>
+    <table>
+      <tr><th>Time</th><td id="v-time">–</td></tr>
+      <tr><th>Attention <i class="sw att"></i></th><td id="v-att">–</td></tr>
+      <tr><th>Meditation <i class="sw med"></i></th><td id="v-med">–</td></tr>
+      <tr><th>Arousal</th><td id="v-aro">–</td></tr>
+      <tr><th>Signal</th><td id="v-valid">–</td></tr>
+    </table>
+    <canvas id="spark" aria-label="Attention and meditation over time"></canvas>
+    <details>
+      <summary>How the space is made</summary>
+      <ul>
+        <li><b>Dome</b>: 560 skylight holes = 560 seconds; the recording plays 1 s = 1 s, a shaft of light falls from the current hole</li>
+        <li><b>Shaft brightness + reach</b> ← attention</li>
+        <li><b>Steam density</b> ← meditation (the air slowly clears)</li>
+        <li><b>Shaft colour + steam speed</b> (periwinkle → magenta → amber) ← arousal</li>
+        <li><b>Pale, colourless shaft</b> ← invalid / poor signal (no value claimed)</li>
+        <li><b>Four alcoves</b> = the four oils (lemon, orange, rose, almond): documentation layer, <i>not</i> linked to the EEG; the blend is where their steams meet</li>
+      </ul>
+      <p>Derived 0–100 indices from a consumer headset; not raw EEG, not emotion, not memory content. Min–max per recording, 5 s moving average.</p>
+    </details>
+  </aside>
+
+  <div id="cam-preview" hidden>
+    <div class="mirror">
+      <video id="cam-video" playsinline muted></video>
+      <canvas id="cam-overlay"></canvas>
+    </div>
+  </div>
+
+  <dialog id="consent">
+    <form method="dialog">
+      <h2>Kamera izni</h2>
+      <p>Masaüstü el takibi için webcam görüntüsü kullanılacak. Görüntü yalnızca tarayıcınızda işlenir,
+         hiçbir yere gönderilmez veya kaydedilmez. Devam etmek istiyor musunuz?</p>
+      <menu>
+        <button value="cancel">İptal</button>
+        <button value="allow" class="primary">İzin ver</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
